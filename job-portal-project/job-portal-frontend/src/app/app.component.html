@@ -1,0 +1,35 @@
+<div class="container">
+  <header>
+    <h1>{{ title }}</h1>
+    <nav>
+      <!-- Show only Login/Register when not logged in -->
+      <ng-container *ngIf="!currentUser; else loggedInMenu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+        <!-- <a routerLink="/login" routerLinkActive="active">Login / Register</a> -->
+      </ng-container>
+
+      <!-- Menu when logged in -->
+      <ng-template #loggedInMenu>
+        <span class="welcome">Welcome, {{ currentUser?.name }} ({{ role }})<br></span>
+
+        <!-- Common -->
+        <a routerLink="/jobs" routerLinkActive="active">Jobs</a>
+
+        <!-- Employer -->
+        <a *ngIf="role === 'ROLE_EMPLOYER'" routerLink="/create-job" routerLinkActive="active">Post Job</a>
+
+        <!-- Applications view (for employer & user only, not admin) -->
+        <a *ngIf="role !== 'ROLE_ADMIN'" routerLink="/applications" routerLinkActive="active">Applications</a>
+
+        <!-- Admin-specific link -->
+        <a *ngIf="role === 'ROLE_ADMIN'" routerLink="/admin" routerLinkActive="active">Manage Users</a>
+
+        <a (click)="logout()" class="logout">Logout</a>
+      </ng-template>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

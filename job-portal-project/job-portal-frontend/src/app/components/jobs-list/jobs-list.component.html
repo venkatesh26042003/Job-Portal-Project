@@ -1,0 +1,79 @@
+<h2>Available Jobs</h2>
+
+<!-- Search -->
+<div class="search-bar">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search by job title"
+  />
+  <button (click)="search()">Search</button>
+</div>
+
+<!-- Jobs List -->
+<ul class="job-list">
+  <li *ngFor="let job of filteredJobs"
+      (click)="selectJob(job.id!)"
+      [class.selected]="job.id === selectedJobId">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.description }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Skills:</strong> {{ job.skills }}</p>
+    <p><strong>Salary:</strong> {{ job.salary }}</p>
+    <p><strong>Employer Id:</strong> {{ job.employerId }}</p>
+
+    <!-- Employer controls: only employer, and only for own jobs -->
+    <div *ngIf="isEmployer && currentUser?.id === job.employerId" class="job-actions">
+      <button (click)="startEdit(job); $event.stopPropagation();">Edit</button>
+      <button (click)="deleteJob(job); $event.stopPropagation();">Delete</button>
+    </div>
+  </li>
+</ul>
+
+<!-- Employer edit section -->
+<div class="edit-section" *ngIf="isEmployer && editJobModel">
+  <h3>Edit Job</h3>
+
+  <label>Title</label>
+  <input [(ngModel)]="editJobModel.title" />
+
+  <label>Description</label>
+  <textarea [(ngModel)]="editJobModel.description"></textarea>
+
+  <label>Location</label>
+  <input [(ngModel)]="editJobModel.location" />
+
+  <label>Skills</label>
+  <input [(ngModel)]="editJobModel.skills" />
+
+  <label>Salary</label>
+  <input type="number" [(ngModel)]="editJobModel.salary" />
+
+  <p><strong>Employer Id:</strong> {{ editJobModel.employerId }}</p>
+
+  <button (click)="saveEdit()">Save</button>
+  <button (click)="cancelEdit()">Cancel</button>
+
+  <p class="msg">{{ editMessage }}</p>
+</div>
+
+<!-- Apply Section: ONLY USER -->
+<div class="apply-section" *ngIf="isUser; else noApply">
+  <h3>Apply for Selected Job</h3>
+
+  <p>Selected Job ID: {{ selectedJobId || 'None' }}</p>
+
+  <label>Upload Resume</label>
+  <input type="file" (change)="onResumeSelected($event)" />
+  <p *ngIf="selectedResumeName">Selected: {{ selectedResumeName }}</p>
+
+  <button (click)="apply()">Apply</button>
+  <p class="msg">{{ applyMessage }}</p>
+</div>
+
+<!-- Message for Employer/Admin -->
+<ng-template #noApply>
+  <p class="msg">
+    Only users can apply for jobs. Employers and admins can only view/manage jobs.
+  </p>
+</ng-template>

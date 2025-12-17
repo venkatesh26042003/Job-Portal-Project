@@ -1,0 +1,22 @@
+<h2>Applications</h2>
+
+<div class="row">
+  <div class="col">
+    <h3>By Job</h3>
+    <label>Job Id</label>
+    <input type="number" [(ngModel)]="jobId" name="jobId" />
+    <button (click)="loadByJob()">Load</button>
+
+    <ul>
+      <li *ngFor="let a of appsByJob">
+        <p><strong>Applicant:</strong> {{ a.applicantName }} ({{ a.applicantEmail }})</p>
+        <p><strong>Cover:</strong> {{ a.coverLetter }}</p>
+        <p>
+          <strong>Resume:</strong>
+          <a *ngIf="a.resumeLink" [href]="a.resumeLink" download="resume">Download</a>
+        </p>
+        <p><strong>Applied:</strong> {{ a.appliedAt }}</p>
+      </li>
+    </ul>
+  </div>
+</div>

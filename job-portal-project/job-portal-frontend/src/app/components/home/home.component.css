@@ -1,0 +1,51 @@
+.home-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60vh;
+}
+
+.home-text {
+  flex: 1 1 300px;
+  padding: 16px;
+}
+
+.home-text h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.home-text p {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.buttons .btn {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn.primary {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn.secondary {
+  background-color: #fff;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+.home-image {
+  flex: 1 1 300px;
+  min-height: 250px;
+  background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80');
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+}

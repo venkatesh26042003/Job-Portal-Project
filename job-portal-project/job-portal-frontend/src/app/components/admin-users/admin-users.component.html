@@ -1,0 +1,64 @@
+<h2>Admin - Manage Users</h2>
+
+<p *ngIf="loading">Loading users...</p>
+<p class="msg">{{ message }}</p>
+
+<div class="admin-grid" *ngIf="!loading">
+  <div class="panel">
+    <h3>Registered Users</h3>
+    <table *ngIf="normalUsers.length; else noUsers">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of normalUsers">
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>
+            <button (click)="deleteUser(u)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noUsers>
+      <p>No users found.</p>
+    </ng-template>
+  </div>
+
+  <div class="panel">
+    <h3>Employers</h3>
+    <table *ngIf="employers.length; else noEmployers">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of employers">
+          <td>{{ e.id }}</td>
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.role }}</td>
+          <td>
+            <button (click)="deleteUser(e)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noEmployers>
+      <p>No employers found.</p>
+    </ng-template>
+  </div>
+</div>

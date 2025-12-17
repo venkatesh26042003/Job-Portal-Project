@@ -1,0 +1,37 @@
+.admin-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.panel {
+  flex: 1 1 320px;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+button {
+  cursor: pointer;
+}
+
+.msg {
+  margin-bottom: 8px;
+}

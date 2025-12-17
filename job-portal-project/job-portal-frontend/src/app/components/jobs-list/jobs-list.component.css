@@ -1,0 +1,15 @@
+
+
+.job-actions {
+  margin-top: 8px;
+}
+
+.job-actions button {
+  margin-right: 6px;
+}
+
+.edit-section {
+  margin-top: 16px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+}

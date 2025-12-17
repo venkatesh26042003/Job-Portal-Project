@@ -1,0 +1,29 @@
+<h2>Post a Job</h2>
+
+<form #jobForm="ngForm" (ngSubmit)="onSubmit(jobForm)">
+  <label>Title</label>
+  <input [(ngModel)]="job.title" name="title" required #title="ngModel" />
+  <div class="error" *ngIf="title.invalid && title.touched">Title is required.</div>
+
+  <label>Description</label>
+  <textarea [(ngModel)]="job.description" name="description" required #description="ngModel"></textarea>
+  <div class="error" *ngIf="description.invalid && description.touched">Description is required.</div>
+
+  <label>Location</label>
+  <input [(ngModel)]="job.location" name="location" required #location="ngModel" />
+  <div class="error" *ngIf="location.invalid && location.touched">Location is required.</div>
+
+  <label>Skills</label>
+  <input [(ngModel)]="job.skills" name="skills" required #skills="ngModel" />
+  <div class="error" *ngIf="skills.invalid && skills.touched">Skills are required.</div>
+
+  <label>Salary</label>
+  <input type="number" [(ngModel)]="job.salary" name="salary" min="1" required #salary="ngModel" />
+  <div class="error" *ngIf="salary.invalid && salary.touched">Salary must be greater than 0.</div>
+
+  <p><strong>Employer Id:</strong> {{ job.employerId || 'Not set (login as employer)' }}</p>
+
+  <button type="submit" [disabled]="jobForm.invalid">Create Job</button>
+</form>
+
+<p class="msg">{{ message }}</p>

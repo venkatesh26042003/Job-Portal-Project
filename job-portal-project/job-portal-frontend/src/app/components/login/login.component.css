@@ -1,0 +1,45 @@
+.auth-container {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+
+.error {
+  color: #c0392b;
+  font-size: 0.8rem;
+}
+
+.switch {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}

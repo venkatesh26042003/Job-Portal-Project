@@ -1,0 +1,24 @@
+label {
+  display: block;
+  margin-top: 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 10px;
+}
+
+.msg {
+  margin-top: 8px;
+}
+
+
+.error {
+  color: #c0392b;
+  font-size: 0.8rem;
+}
